@@ -1,0 +1,9 @@
+@"
+.vs/
+bin/
+obj/
+*.db
+cinema.db
+*.suo
+*.user
+"@ | Out-File -FilePath .gitignore -Encoding UTF8

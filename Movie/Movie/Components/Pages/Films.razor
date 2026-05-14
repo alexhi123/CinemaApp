@@ -1,0 +1,182 @@
+﻿@page "/films"
+@using Movie.Services.Interfaces
+@using Movie.Data.Entities
+@using Microsoft.AspNetCore.Components.Web
+@inject IMovieService MovieService
+@rendermode InteractiveServer
+
+<h2 class="mb-4">📽️ Каталог фильмов</h2>
+
+<!-- Поле поиска -->
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <div class="row g-2">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <span class="input-group-text">🔍</span>
+                    <input type="text" 
+                           class="form-control" 
+                           placeholder="Введите название фильма..." 
+                           @bind="searchTerm" 
+                           @bind:event="oninput"
+                           @onkeypress="HandleKeyPress" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100" @onclick="SearchFilms" type="button">
+                    🔍 Найти
+                </button>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(searchTerm))
+        {
+            <div class="mt-2">
+                <small class="text-muted">
+                    🔍 Поиск: <strong>"@searchTerm"</strong>
+                    <a href="#" @onclick="ClearSearch" class="ms-2 text-danger">✕ Сбросить</a>
+                </small>
+            </div>
+        }
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Загрузка...</span>
+        </div>
+        <p class="mt-2 text-muted">Загрузка фильмов...</p>
+    </div>
+}
+else if (films == null || !films.Any())
+{
+    <div class="alert alert-info text-center">
+        <h5>😔 Фильмы не найдены</h5>
+        <p class="mb-0">Попробуйте изменить поисковый запрос</p>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="mb-0">📊 Найдено фильмов: <strong class="text-primary">@films.Count()</strong></p>
+    </div>
+    
+    <div class="row g-4">
+        @foreach (var film in films)
+        {
+            <div class="col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm hover-shadow">
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate" title="@film.Title">@film.Title</h5>
+                        <p class="text-muted small mb-1">
+                            <i class="bi bi-calendar3"></i> @film.Year | 
+                            <i class="bi bi-person"></i> @film.Director?.FullName
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-star-fill"></i> @film.Rating
+                            </span>
+                            <span class="text-muted small">@film.Duration мин.</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a href="/films/@film.Id" class="btn btn-sm btn-outline-primary w-100">
+                            👁️ Подробнее
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .hover-shadow {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1) !important;
+    }
+</style>
+
+@code {
+    private IEnumerable<Film> films = new List<Film>();
+    private bool isLoading = false;
+    private string searchTerm = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        Console.WriteLine("📥 Страница фильмов загружена");
+        await LoadAllFilms();
+    }
+
+    private async Task SearchFilms()
+    {
+        Console.WriteLine($"\n🎯 ===== НАЧАЛСЯ ПОИСК =====");
+        Console.WriteLine($"📝 searchTerm = '{searchTerm}'");
+        Console.WriteLine($"📝 string.IsNullOrEmpty(searchTerm) = {string.IsNullOrEmpty(searchTerm)}");
+        
+        isLoading = true;
+        StateHasChanged();
+
+        if (string.IsNullOrEmpty(searchTerm))
+        {
+            Console.WriteLine("ℹ️ Пустой поиск - загружаем ВСЕ фильмы");
+            await LoadAllFilms();
+        }
+        else
+        {
+            Console.WriteLine($"🔍 Ищем фильмы с названием: '{searchTerm}'");
+            try
+            {
+                films = await MovieService.SearchAsync(searchTerm);
+                Console.WriteLine($"✅ Найдено: {films.Count()} фильмов");
+                
+                foreach (var film in films)
+                {
+                    Console.WriteLine($"   - {film.Title} ({film.Year})");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"❌ Ошибка поиска: {ex.Message}");
+            }
+        }
+
+        isLoading = false;
+        StateHasChanged();
+        Console.WriteLine($"===== ПОИСК ЗАВЕРШЁН =====\n");
+    }
+
+    private async Task LoadAllFilms()
+    {
+        Console.WriteLine("📥 Загрузка всех фильмов...");
+        try
+        {
+            films = await MovieService.GetAllAsync();
+            Console.WriteLine($"✅ Загружено {films.Count()} фильмов");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"❌ Ошибка загрузки: {ex.Message}");
+        }
+    }
+
+    private void HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            Console.WriteLine($"⌨️ Нажат Enter, запускаем поиск...");
+            SearchFilms();
+        }
+    }
+
+    private void ClearSearch()
+    {
+        Console.WriteLine("🗑️ Очистка поиска");
+        searchTerm = "";
+        LoadAllFilms();
+    }
+}

@@ -1,0 +1,134 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\components\\pages\\editfilm.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\components\\pages\\editfilm.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\components\\pages\\addfilm.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\components\\pages\\addfilm.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\services\\interfaces\\imovieservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\services\\interfaces\\imovieservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|c:\\users\\asus\\source\\repos\\cinemaapp\\movie\\movie\\services\\implementations\\movieservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3DAD4F18-8890-F490-0401-4941FF2B1BD1}|Movie\\Movie\\Movie.csproj|solutionrelative:movie\\movie\\services\\implementations\\movieservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 73,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Dockerfile",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Dockerfile",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Dockerfile",
+              "RelativeToolTip": "Movie\\Movie\\Dockerfile",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-05-14T09:30:20.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Components\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "Movie\\Movie\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T11:50:21.722Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Movie\\Movie\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T11:48:42.694Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EditFilm.razor",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Pages\\EditFilm.razor",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Components\\Pages\\EditFilm.razor",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Pages\\EditFilm.razor",
+              "RelativeToolTip": "Movie\\Movie\\Components\\Pages\\EditFilm.razor",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAwwHAAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T11:29:31.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AddFilm.razor",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Pages\\AddFilm.razor",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Components\\Pages\\AddFilm.razor",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Components\\Pages\\AddFilm.razor",
+              "RelativeToolTip": "Movie\\Movie\\Components\\Pages\\AddFilm.razor",
+              "ViewState": "AgIAACkAAAAAAAAAAAAcwIkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-04T02:03:13.656Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MovieService.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Services\\Implementations\\MovieService.cs",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Services\\Implementations\\MovieService.cs",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Services\\Implementations\\MovieService.cs",
+              "RelativeToolTip": "Movie\\Movie\\Services\\Implementations\\MovieService.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAowPgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-04T01:25:26.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IMovieService.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Services\\Interfaces\\IMovieService.cs",
+              "RelativeDocumentMoniker": "Movie\\Movie\\Services\\Interfaces\\IMovieService.cs",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\CinemaApp\\Movie\\Movie\\Services\\Interfaces\\IMovieService.cs",
+              "RelativeToolTip": "Movie\\Movie\\Services\\Interfaces\\IMovieService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-04T01:25:06.038Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

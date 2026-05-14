@@ -1,0 +1,133 @@
+﻿@page "/films/{id:int}"
+@using Movie.Services.Interfaces
+@using Movie.Data.Entities
+@using Microsoft.JSInterop
+@inject IMovieService MovieService
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+@if (film == null)
+{
+    <div class="container py-5">
+        <div class="alert alert-warning text-center">
+            <h3>😕 Фильм не найден</h3>
+            <p>Фильм с ID = @Id не существует в базе данных</p>
+            <a href="/films" class="btn btn-primary">← Вернуться к списку</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container py-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">@film.Title</h2>
+                    <span class="badge bg-warning fs-6">⭐ @film.Rating/10</span>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5> Описание</h5>
+                        <p class="lead">@film.Description</p>
+                        
+                        <hr />
+                        
+                        <h5>🎭 Жанры</h5>
+                        @if (film.FilmGenres != null && film.FilmGenres.Any())
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var fg in film.FilmGenres)
+                                {
+                                    <span class="badge bg-primary">@fg.Genre?.Name</span>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">Жанры не указаны</p>
+                        }
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">📋 Информация</h6>
+                                <p><strong>🎥 Режиссёр:</strong><br />@film.Director?.FullName</p>
+                                <p><strong> Год:</strong> @film.Year</p>
+                                <p><strong>⏱️ Длительность:</strong> @film.Duration мин.</p>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-4"> Актёры</h5>
+                        @if (film.FilmActors != null && film.FilmActors.Any())
+                        {
+                            <ul class="list-group">
+                                @foreach (var fa in film.FilmActors)
+                                {
+                                    <li class="list-group-item">
+                                        <strong>@fa.Actor?.FullName</strong>
+                                        <span class="text-muted">— @fa.Role</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer d-flex justify-content-between gap-2">
+                <a href="/films" class="btn btn-outline-secondary flex-fill">
+                    ⬅️ Назад к списку
+                </a>
+                <a href="/films/edit/@film.Id" class="btn btn-warning flex-fill">
+                    ✏️ Редактировать
+                </a>
+                <button class="btn btn-danger flex-fill" @onclick="DeleteFilm">
+                    🗑️ Удалить
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    
+    private Film? film;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Console.WriteLine($"🎬 Загрузка фильма с ID: {Id}");
+        film = await MovieService.GetByIdAsync(Id);
+        
+        if (film != null)
+        {
+            Console.WriteLine($"✅ Фильм загружен: {film.Title}");
+        }
+        else
+        {
+            Console.WriteLine($"❌ Фильм с ID {Id} не найден");
+        }
+    }
+
+    private async Task DeleteFilm()
+    {
+        var confirmed = await JS.InvokeAsync<bool>("confirm", $"Вы уверены, что хотите удалить фильм '{film.Title}'?");
+        if (!confirmed) return;
+
+        try
+        {
+            await MovieService.DeleteAsync(film.Id);
+            Navigation.NavigateTo("/films");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"❌ Ошибка удаления: {ex.Message}");
+        }
+    }
+}

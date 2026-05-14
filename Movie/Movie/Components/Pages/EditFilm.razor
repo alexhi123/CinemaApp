@@ -1,0 +1,277 @@
+﻿@page "/films/edit/{id:int}"
+@using Movie.Services.Interfaces
+@using Movie.Data.Entities
+@inject IMovieService MovieService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+@if (isLoading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Загрузка данных фильма...</p>
+    </div>
+}
+else if (film == null)
+{
+    <div class="alert alert-danger">Фильм не найден</div>
+}
+else
+{
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">✏️ Редактировать фильм</h4>
+                </div>
+                <div class="card-body">
+                    <EditForm Model="@film" OnValidSubmit="HandleValidSubmit">
+                        <DataAnnotationsValidator />
+                        
+                        @if (validationErrors.Any())
+                        {
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">@foreach (var e in validationErrors) {
+                                    <li>@e</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Название <span class="text-danger">*</span></label>
+                        <InputText @bind-Value="film.Title" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Режиссёр <span class="text-danger">*</span></label>
+                        <InputSelect @bind-Value="film.DirectorId" class="form-select">
+                            <option value="0">-- Выберите --</option>
+                            @if (directors != null)
+                            {
+                                @foreach (var d in directors)
+                                {
+                                    <option value="@d.Id">@d.FullName</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Год</label>
+                            <InputNumber @bind-Value="film.Year" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Длительность</label>
+                            <InputNumber @bind-Value="film.Duration" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Рейтинг</label>
+                        <InputNumber @bind-Value="film.Rating" class="form-control" step="0.1" min="0" max="10" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Описание</label>
+                        <InputTextArea @bind-Value="film.Description" class="form-control" rows="4" />
+                    </div>
+
+                    <!-- Актёры с ролями -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">🎭 Актёры</label>
+                        <div class="border rounded p-3" style="max-height: 300px; overflow-y: auto;">
+                            @if (allActors != null)
+                            {
+                                @foreach (var actor in allActors)
+                                {
+                                    var isSelected = actorRoles.ContainsKey(actor.Id);
+                                    var currentRole = actorRoles.TryGetValue(actor.Id, out var role) ? role : "Актёр";
+                                        
+                                    <div class="card mb-2 @(isSelected ? "border-primary" : "")">
+                                        <div class="card-body py-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"
+                                                       checked="@isSelected"
+                                                       @onclick="() => ToggleActor(actor.Id)"
+                                                       id="edit-actor-@actor.Id" />
+                                                <label class="form-check-label fw-bold" for="edit-actor-@actor.Id">
+                                                    @actor.FullName
+                                                </label>
+                                            </div>
+                                                
+                                                @if (isSelected)
+                                                {
+                                                    <div class="mt-2 ms-4">
+                                                        <input type="text"
+                                                               class="form-control form-control-sm"
+                                                               placeholder="Роль в фильме"
+                                                               value="@currentRole"
+                                                               @oninput="@(e => UpdateActorRole(actor.Id, e.Value?.ToString() ?? ""))" />
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="form-text">Выбрано актёров: @actorRoles.Count</div>
+                    </div>
+
+                    <!-- Жанры -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">🎬 Жанры</label>
+                        <div class="border rounded p-3" style="max-height: 150px; overflow-y: auto;">
+                            @if (allGenres != null)
+                            {
+                                @foreach (var genre in allGenres)
+                                {
+                                    var isSelected = selectedGenreIds.Contains(genre.Id);
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"
+                                               checked="@isSelected"
+                                               @onclick="() => ToggleGenre(genre.Id)"
+                                               id="edit-genre-@genre.Id" />
+                                        <label class="form-check-label" for="edit-genre-@genre.Id">
+                                            @genre.Name
+                                            @if (isSelected)
+                                            {
+                                                <span class="badge bg-primary ms-2">✓</span>
+                                            }
+                                        </label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="form-text">Выбрано жанров: @selectedGenreIds.Count</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-fill">💾 Сохранить изменения</button>
+                        <a href="/films/@film.Id" class="btn btn-outline-secondary">❌ Отмена</a>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private Film? film;
+    private List<Director>? directors;
+    private List<Actor>? allActors;
+    private List<Genre>? allGenres;
+    private Dictionary<int, string> actorRoles = new(); // ActorId -> Role
+    private List<int> selectedGenreIds = new();
+    private bool isLoading = true;
+    private List<string> validationErrors = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Режиссёры
+        var allFilms = await MovieService.GetAllAsync();
+        directors = allFilms.Select(f => f.Director)
+            .Where(d => d != null)
+            .DistinctBy(d => d!.Id)
+            .Select(d => d!)
+            .OrderBy(d => d.FullName)
+            .ToList();
+
+        // Актёры
+        allActors = (await MovieService.GetAllActorsAsync()).ToList();
+        
+        // Жанры
+        allGenres = (await MovieService.GetAllGenresAsync()).ToList();
+
+        // Фильм
+        film = await MovieService.GetByIdAsync(Id);
+        if (film == null)
+        {
+            isLoading = false;
+            return;
+        }
+
+        // Загружаем текущих актёров с ролями
+        if (film.FilmActors != null)
+        {
+            actorRoles = film.FilmActors
+                .Where(fa => fa.Actor != null)
+                .ToDictionary(
+                    fa => fa!.Actor!.Id,
+                    fa => fa.Role ?? "Актёр"
+                );
+        }
+
+        // Загружаем текущие жанры
+        if (film.FilmGenres != null)
+        {
+            selectedGenreIds = film.FilmGenres
+                .Where(fg => fg.Genre != null)
+                .Select(fg => fg!.Genre!.Id)
+                .ToList();
+        }
+
+        isLoading = false;
+    }
+
+    private void ToggleActor(int actorId)
+    {
+        if (actorRoles.ContainsKey(actorId))
+        {
+            actorRoles.Remove(actorId);
+        }
+        else
+        {
+            actorRoles[actorId] = "Актёр";
+        }
+    }
+
+    private void UpdateActorRole(int actorId, string role)
+    {
+        if (actorRoles.ContainsKey(actorId))
+        {
+            actorRoles[actorId] = role;
+        }
+    }
+
+    private void ToggleGenre(int genreId)
+    {
+        if (selectedGenreIds.Contains(genreId))
+        {
+            selectedGenreIds.Remove(genreId);
+        }
+        else
+        {
+            selectedGenreIds.Add(genreId);
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        if (film!.DirectorId == 0)
+        {
+            validationErrors.Add("Выберите режиссёра!");
+            return;
+        }
+
+        try
+        {
+            await MovieService.UpdateWithActorsAndRolesAsync(
+                film,
+                actorRoles.Keys.ToList(),
+                actorRoles.Values.ToList(),
+                selectedGenreIds
+            );
+            
+            Navigation.NavigateTo($"/films/{film.Id}");
+        }
+        catch (Exception ex)
+        {
+            validationErrors.Add($"Ошибка: {ex.Message}");
+        }
+    }
+}

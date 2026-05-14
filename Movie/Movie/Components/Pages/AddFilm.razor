@@ -1,0 +1,214 @@
+﻿@page "/films/add"
+@using Movie.Services.Interfaces
+@using Movie.Data.Entities
+@inject IMovieService MovieService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">➕ Добавить новый фильм</h4>
+            </div>
+            <div class="card-body">
+                <EditForm Model="@film" OnValidSubmit="HandleValidSubmit">
+                    <DataAnnotationsValidator />
+                    
+                    @if (validationErrors.Any())
+                    {
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach (var error in validationErrors)
+                                {
+                                    <li>@error</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Название фильма <span class="text-danger">*</span></label>
+                        <InputText @bind-Value="film.Title" class="form-control" placeholder="Введите название" />
+                        <ValidationMessage For="@(() => film.Title)" class="text-danger small" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Режиссёр <span class="text-danger">*</span></label>
+                        <InputSelect @bind-Value="film.DirectorId" class="form-select">
+                            <option value="0">-- Выберите режиссёра --</option>
+                            @if (directors != null)
+                            {
+                                @foreach (var director in directors)
+                                {
+                                    <option value="@director.Id">@director.FullName</option>
+                                }
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="@(() => film.DirectorId)" class="text-danger small" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Год выпуска <span class="text-danger">*</span></label>
+                            <InputNumber @bind-Value="film.Year" class="form-control" placeholder="2024" />
+                            <ValidationMessage For="@(() => film.Year)" class="text-danger small" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Длительность (мин)</label>
+                            <InputNumber @bind-Value="film.Duration" class="form-control" placeholder="120" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Рейтинг (0-10)</label>
+                        <InputNumber @bind-Value="film.Rating" class="form-control" step="0.1" min="0" max="10" />
+                        <div class="form-text">Введите значение от 0 до 10</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Описание</label>
+                        <InputTextArea @bind-Value="film.Description" class="form-control" rows="4"
+                                       placeholder="Расскажите о сюжете фильма..." />
+                    </div>
+
+                    <!-- Выбор актёров -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">🎭 Актёры (выберите нескольких)</label>
+                        <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                            @if (actors != null)
+                            {
+                                @foreach (var actor in actors)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"
+                                               value="@actor.Id"
+                                               @onclick="() => ToggleActor(actor.Id)"
+                                               id="actor-@actor.Id" />
+                                        <label class="form-check-label" for="actor-@actor.Id">
+                                            @actor.FullName
+                                        </label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="form-text">Выбрано актёров: @selectedActorIds.Count</div>
+                    </div>
+
+                    <!-- Выбор жанров (НОВОЕ!) -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">🎬 Жанры (выберите несколько)</label>
+                        <div class="border rounded p-3" style="max-height: 150px; overflow-y: auto;">
+                            @if (genres != null)
+                            {
+                                @foreach (var genre in genres)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"
+                                               value="@genre.Id"
+                                               @onclick="() => ToggleGenre(genre.Id)"
+                                               id="genre-@genre.Id" />
+                                        <label class="form-check-label" for="genre-@genre.Id">
+                                            @genre.Name
+                                        </label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="form-text">Выбрано жанров: @selectedGenreIds.Count</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-fill">
+                            💾 Сохранить фильм
+                        </button>
+                        <a href="/films" class="btn btn-outline-secondary">
+                            ❌ Отмена
+                        </a>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private Film film = new();
+    private List<Director>? directors;
+    private IEnumerable<Actor>? actors;
+    private IEnumerable<Genre>? genres;
+    private List<int> selectedActorIds = new();
+    private List<int> selectedGenreIds = new();
+    private List<string> validationErrors = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Режиссёры
+        var allFilms = await MovieService.GetAllAsync();
+        directors = allFilms
+            .Select(f => f.Director)
+            .Where(d => d != null)
+            .DistinctBy(d => d!.Id)
+            .Select(d => d!)
+            .OrderBy(d => d.FullName)
+            .ToList();
+
+        // Актёры
+        actors = await MovieService.GetAllActorsAsync();
+        
+        // Жанры
+        genres = await MovieService.GetAllGenresAsync();
+    }
+
+    private void ToggleActor(int actorId)
+    {
+        if (selectedActorIds.Contains(actorId))
+        {
+            selectedActorIds.Remove(actorId);
+        }
+        else
+        {
+            selectedActorIds.Add(actorId);
+        }
+    }
+
+    private void ToggleGenre(int genreId)
+    {
+        if (selectedGenreIds.Contains(genreId))
+        {
+            selectedGenreIds.Remove(genreId);
+        }
+        else
+        {
+            selectedGenreIds.Add(genreId);
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        try
+        {
+            validationErrors.Clear();
+
+            if (film.DirectorId == 0)
+            {
+                validationErrors.Add("Пожалуйста, выберите режиссёра!");
+                return;
+            }
+
+            Console.WriteLine($"💾 Сохранение: {film.Title}");
+            Console.WriteLine($"🎭 Актёры: {selectedActorIds.Count}, Жанры: {selectedGenreIds.Count}");
+            
+            // Используем метод с актёрами И жанрами
+            await MovieService.AddWithActorsAndGenresAsync(film, selectedActorIds, selectedGenreIds);
+            
+            Console.WriteLine("✅ Фильм сохранён с актёрами и жанрами!");
+            Navigation.NavigateTo("/films");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"❌ Ошибка: {ex.Message}");
+            validationErrors.Add($"Ошибка: {ex.Message}");
+        }
+    }
+}

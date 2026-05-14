@@ -1,0 +1,12 @@
+
+services:
+  cinemaapp:
+    build:
+      context: .  # Текущая папка
+      dockerfile: Dockerfile
+    container_name: cinema-app
+    ports:
+      - "8014:8080"
+    volumes:
+      - ./cinema.db:/app/cinema.db  # ← Исправлено!
+    restart: unless-stopped
