@@ -31,6 +31,7 @@ cd CinemaApp
 
 2.Восстановите зависимости:
 dotnet restore
+dotnet build
 3.Примените миграции базы данных:
 cd Movie
 dotnet ef database update
